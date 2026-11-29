@@ -8,7 +8,7 @@ on:
         description: URL to git repository containing R package
         required: true
       ref:
-        description: Commit-id or refname to build (default is HEAD)
+        description: Commit-id or refname to build (default is HEAD, the default branch)
         required: false
       subdir:
         description: Directory to find R package
@@ -32,7 +32,7 @@ jobs:
     uses: r-universe-org/workflows/.github/workflows/build.yml@v3
     with:
       repository: ${{ inputs.repository }}
-      ref: ${{ inputs.ref }}
+      ref: ${{ inputs.ref || 'HEAD' }}
       subdir: ${{ inputs.subdir }}
       universe: ${{ inputs.universe }}
       organization: ''
