@@ -16,12 +16,11 @@ on:
       universe:
         description: Universe to take dependencies from
         required: false
-      id:
-        description: Random id from the website, used to find this run
-        required: false
 
 name: Build package
-run-name: ${{ inputs.repository }}${{ inputs.subdir && format(' ({0})', inputs.subdir) || '' }} ${{ inputs.id }}
+# The worker on builder.r-universe.dev recognizes running builds by this title (runTitle() in
+# r-universe-org/cloudflare builder-worker/src/github.js)
+run-name: ${{ inputs.repository }}${{ inputs.subdir && format(' ({0})', inputs.subdir) || '' }} @ ${{ inputs.ref || 'HEAD' }}
 
 permissions:
   contents: read
