@@ -1,0 +1,39 @@
+# Triggered from https://builder.r-universe.dev, never by pushes. The package
+# is untrusted code: don't pass any secrets to the build and keep the token
+# read-only.
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: URL to git repository containing R package
+        required: true
+      ref:
+        description: Commit-id or refname to build (default is HEAD)
+        required: false
+      subdir:
+        description: Directory to find R package
+        required: false
+      universe:
+        description: Universe to take dependencies from
+        required: false
+      id:
+        description: Random id from the website, used to find this run
+        required: false
+
+name: Build package
+run-name: ${{ inputs.repository }}${{ inputs.subdir && format(' ({0})', inputs.subdir) || '' }} ${{ inputs.id }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    uses: r-universe-org/workflows/.github/workflows/build.yml@v3
+    with:
+      repository: ${{ inputs.repository }}
+      ref: ${{ inputs.ref }}
+      subdir: ${{ inputs.subdir }}
+      universe: ${{ inputs.universe }}
+      organization: ''
+      timeout: 30
