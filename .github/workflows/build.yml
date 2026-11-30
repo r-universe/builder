@@ -10,6 +10,9 @@ on:
       ref:
         description: Commit-id or refname to build (default is HEAD, the default branch)
         required: false
+      branch:
+        description: Name of the branch or tag that ref is the commit of (only for the run title)
+        required: false
       subdir:
         description: Directory to find R package
         required: false
@@ -20,7 +23,7 @@ on:
 name: Build package
 # The worker on builder.r-universe.dev recognizes running builds by this title (runTitle() in
 # r-universe-org/cloudflare builder-worker/src/github.js)
-run-name: ${{ inputs.repository }}${{ inputs.subdir && format(' ({0})', inputs.subdir) || '' }} @ ${{ inputs.ref || 'HEAD' }}
+run-name: ${{ inputs.repository }}${{ inputs.subdir && format(' ({0})', inputs.subdir) || '' }} @ ${{ inputs.branch || inputs.ref || 'HEAD' }}
 
 permissions:
   contents: read
